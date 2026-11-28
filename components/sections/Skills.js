@@ -26,7 +26,7 @@ const DEVICON = {
   'Bootstrap':     'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg',
   'Tailwind CSS':  'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg',
   'Tailwind':      'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg',
-  'Framer Motion': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/framermotion/framermotion-original.svg',
+  'Framer Motion': 'https://cdn.simpleicons.org/framer/0055FF',
   'Redux':         'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg',
   'Vite':          'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg',
   'Node.js':       'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg',
@@ -58,7 +58,7 @@ const DEVICON = {
   'PWA':           'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/chrome/chrome-original.svg',
 }
 
-const INVERT = ['Next.js', 'GitHub', 'Express.js', 'Express', 'Django', 'Prisma', 'Framer Motion', 'Rust', 'Expo']
+const INVERT = ['Next.js', 'GitHub', 'Express.js', 'Express', 'Django', 'Prisma', 'Rust', 'Expo']
 
 const DEFAULT_SKILLS = [
   { id:1,  name:'JavaScript',   category:'Frontend',   icon:'' },
