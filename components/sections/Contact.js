@@ -8,7 +8,7 @@ import toast from 'react-hot-toast'
 
 export default function Contact({ profile }) {
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 })
-  const [form, setForm] = useState({ name: '', email: '', message: '' })
+  const [form, setForm] = useState({ name: '', email: '', message: '', website: '' })
   const [loading, setLoading] = useState(false)
 
   const email = profile?.email || 'your@email.com'
@@ -26,9 +26,10 @@ export default function Contact({ profile }) {
       })
       if (res.ok) {
         toast.success('Message sent successfully!')
-        setForm({ name: '', email: '', message: '' })
+        setForm({ name: '', email: '', message: '', website: '' })
       } else {
-        toast.error('Failed to send message. Try again.')
+        const data = await res.json().catch(() => ({}))
+        toast.error(data.error || 'Failed to send message. Try again.')
       }
     } catch {
       toast.error('Something went wrong.')
@@ -119,6 +120,17 @@ export default function Contact({ profile }) {
             transition={{ delay: 0.3 }}
           >
             <form onSubmit={handleSubmit} className="bg-card border border-border rounded-2xl p-8 space-y-5">
+              {/* Honeypot field to trap spam bots */}
+              <input
+                type="text"
+                name="website"
+                value={form.website}
+                onChange={(e) => setForm({ ...form, website: e.target.value })}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
               <div>
                 <label className="label">Your Name</label>
                 <input

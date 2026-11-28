@@ -1,4 +1,5 @@
 // app/(portfolio)/page.js
+import ScrollToTop from '@/components/ui/ScrollToTop'
 import { prisma } from '@/lib/db'
 import Navbar from '@/components/sections/Navbar'
 import Hero from '@/components/sections/Hero'
@@ -10,6 +11,8 @@ import Contact from '@/components/sections/Contact'
 import Footer from '@/components/sections/Footer'
 import CursorGlow from '@/components/ui/CursorGlow'
 import Experience from '@/components/sections/Experience'
+
+export const revalidate = 60
 
 async function getData() {
   try {
@@ -40,6 +43,7 @@ export default async function HomePage() {
       <Services services={services} />
       <Projects projects={projects} />
       <Contact profile={profile} />
+      <ScrollToTop />
       <Footer profile={profile} />
     </main>
   )

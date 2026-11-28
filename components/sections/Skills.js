@@ -181,7 +181,7 @@ export default function Skills({ skills }) {
         </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.08 }}
-          style={{ display: 'flex', justifyContent: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 44 }}>
+          style={{ display: 'flex', justifyContent: 'center', gap: 6, flexWrap: 'wrap', marginBottom: 44, padding: '0 4px' }}>
           {CATS.map(cat => {
             const active = activeCat === cat
             const catColor = cat === 'All' ? 'var(--accent)' : (META[cat]?.color || 'var(--accent)')
@@ -208,7 +208,7 @@ export default function Skills({ skills }) {
 
         <AnimatePresence mode="wait">
           <motion.div key={activeCat} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}
-            style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(185px, 1fr))', gap: 9 }}>
+            style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: 9 }}>
             {filtered.map((skill, i) => (
               <SkillCard key={`${skill.id}-${skill.name}`} skill={skill} index={i}
                 color={META[skill.category]?.color || 'var(--accent)'} isDark={isDark} />

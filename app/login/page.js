@@ -82,11 +82,6 @@ export default function LoginPage() {
               {loading ? 'Signing in...' : 'Sign In'}
             </motion.button>
           </form>
-
-          <div className="mt-6 p-4 bg-surface rounded-xl border border-border">
-            <p className="text-xs text-gray-500 font-mono">Default credentials (after seed):</p>
-            <p className="text-xs text-primary font-mono mt-1">admin@portfolio.com / admin123</p>
-          </div>
         </div>
 
         <div className="text-center mt-6">

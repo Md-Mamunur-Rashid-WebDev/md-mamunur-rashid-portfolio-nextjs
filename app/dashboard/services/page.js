@@ -36,7 +36,13 @@ export default function ServicesPage() {
 
   const openAdd = () => { setForm(emptyForm); setEditingId(null); setShowModal(true) }
   const openEdit = (s) => {
-    setForm({ ...s, points: s.points.join('\n') })
+    setForm({
+      title: s.title || '',
+      description: s.description || '',
+      icon: s.icon || 'FaCode',
+      points: (s.points || []).join('\n'),
+      order: s.order ?? 0,
+    })
     setEditingId(s.id)
     setShowModal(true)
   }

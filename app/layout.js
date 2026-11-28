@@ -4,9 +4,42 @@ import { Toaster } from 'react-hot-toast'
 import Providers from '@/components/Providers'
 import ThemeProvider from '@/components/ui/ThemeProvider'
 
+const siteUrl = process.env.NEXTAUTH_URL || 'https://md-mamunur-rashid-portfolio.vercel.app'
+
 export const metadata = {
-  title: 'Md Mamunur Rashid | Portfolio',
-  description: 'Salesforce Admin & Developer | Frontend Developer | WordPress Expert',
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: 'Md Mamunur Rashid | Portfolio',
+    template: '%s | Md Mamunur Rashid',
+  },
+  description:
+    'Salesforce Admin & Developer, Frontend Developer, and WordPress Expert with 3+ years of experience building scalable digital solutions.',
+  keywords: [
+    'Md Mamunur Rashid',
+    'Salesforce Developer',
+    'Salesforce Admin',
+    'Frontend Developer',
+    'Next.js',
+    'React',
+    'WordPress Expert',
+    'Portfolio',
+  ],
+  authors: [{ name: 'Md Mamunur Rashid' }],
+  openGraph: {
+    title: 'Md Mamunur Rashid | Portfolio',
+    description:
+      'Salesforce Admin & Developer | Frontend Developer | WordPress Expert',
+    url: siteUrl,
+    siteName: 'Md Mamunur Rashid Portfolio',
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Md Mamunur Rashid | Portfolio',
+    description:
+      'Salesforce Admin & Developer | Frontend Developer | WordPress Expert',
+  },
 }
 
 export default function RootLayout({ children }) {

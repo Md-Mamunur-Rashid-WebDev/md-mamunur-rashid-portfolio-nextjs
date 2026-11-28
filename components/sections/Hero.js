@@ -96,7 +96,7 @@ export default function Hero({ profile }) {
             {/* Code Card */}
             <motion.div
               variants={itemVariants}
-              className="bg-card border border-border rounded-xl p-4 font-mono text-sm mb-8 text-left max-w-md"
+              className="bg-card border border-border rounded-xl p-4 font-mono text-sm mb-8 text-left w-full max-w-md"
             >
               <div className="flex gap-2 mb-3">
                 <div className="w-3 h-3 rounded-full bg-red-500" />
@@ -114,7 +114,7 @@ export default function Hero({ profile }) {
             </motion.div>
 
             {/* Buttons */}
-            <motion.div variants={itemVariants} className="flex flex-wrap gap-4 justify-center lg:justify-start mb-8">
+            <motion.div variants={itemVariants} className="flex flex-wrap gap-3 justify-center lg:justify-start mb-8 w-full">
               <motion.a
                 href="#projects"
                 whileHover={{ scale: 1.05 }}
@@ -171,7 +171,7 @@ export default function Hero({ profile }) {
               {/* Glow */}
               <div className="absolute inset-4 rounded-full bg-primary/10 blur-2xl animate-pulse" />
               {/* Image container */}
-              <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-full overflow-hidden border-2 border-primary/50 animated-border">
+              <div className="relative w-52 h-52 md:w-72 md:h-72 lg:w-96 lg:h-96 rounded-full overflow-hidden border-2 border-primary/50 animated-border">
                 <div className="w-full h-full bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center">
                   {photo && photo !== '/images/profile.png' ? (
                     <Image

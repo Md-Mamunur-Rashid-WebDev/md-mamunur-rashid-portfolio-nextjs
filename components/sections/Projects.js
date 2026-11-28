@@ -46,6 +46,7 @@ function FeaturedCard({ project, index }) {
       transition={{ delay: index * 0.12, duration:0.6, ease:[0.22,1,0.36,1] }}
       onMouseEnter={() => setHov(true)}
       onMouseLeave={() => setHov(false)}
+      className="grid grid-cols-1 md:grid-cols-2"
       style={{
         borderRadius:22, overflow:'hidden',
         border:`1px solid ${hov ? accent+'55' : 'var(--border-color)'}`,
@@ -53,7 +54,7 @@ function FeaturedCard({ project, index }) {
         transition:'all 0.35s cubic-bezier(0.4,0,0.2,1)',
         transform: hov ? 'translateY(-5px)' : 'none',
         boxShadow: hov ? `0 30px 70px rgba(0,0,0,0.15), 0 0 0 1px ${accent}20` : 'none',
-        display:'grid', gridTemplateColumns:'1fr 1fr', minHeight:260,
+        minHeight:260,
       }}
     >
       {/* Left — content */}

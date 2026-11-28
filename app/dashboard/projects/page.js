@@ -1,11 +1,11 @@
 // app/dashboard/projects/page.js
 'use client'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { FiPlus, FiTrash2, FiEdit3, FiX, FiSave } from 'react-icons/fi'
+import { FiPlus, FiTrash2, FiEdit3, FiX, FiSave, FiUpload } from 'react-icons/fi'
 import toast from 'react-hot-toast'
 
-const emptyForm = { title: '', description: '', image: '', tags: '', liveUrl: '', githubUrl: '', featured: false }
+const emptyForm = { title: '', description: '', image: '', tags: '', liveUrl: '', githubUrl: '', featured: false, order: 0 }
 
 export default function ProjectsPage() {
   const [projects, setProjects] = useState([])
@@ -14,22 +14,63 @@ export default function ProjectsPage() {
   const [editingId, setEditingId] = useState(null)
   const [form, setForm] = useState(emptyForm)
   const [saving, setSaving] = useState(false)
+  const [uploading, setUploading] = useState(false)
+  const fileRef = useRef(null)
 
   useEffect(() => { fetchProjects() }, [])
 
   const fetchProjects = async () => {
     setLoading(true)
     const res = await fetch('/api/projects')
-    const data = await res.json()
-    setProjects(data)
+    if (res.ok) {
+      const data = await res.json()
+      setProjects(data)
+    }
     setLoading(false)
   }
 
   const openAdd = () => { setForm(emptyForm); setEditingId(null); setShowModal(true) }
   const openEdit = (p) => {
-    setForm({ ...p, tags: p.tags.join(', ') })
+    setForm({
+      title: p.title || '',
+      description: p.description || '',
+      image: p.image || '',
+      tags: (p.tags || []).join(', '),
+      liveUrl: p.liveUrl || '',
+      githubUrl: p.githubUrl || '',
+      featured: Boolean(p.featured),
+      order: p.order ?? 0,
+    })
     setEditingId(p.id)
     setShowModal(true)
+  }
+
+  const handleImageUpload = async (e) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    setUploading(true)
+    const reader = new FileReader()
+    reader.onload = async (ev) => {
+      try {
+        const res = await fetch('/api/upload', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ image: ev.target.result }),
+        })
+        const data = await res.json()
+        if (res.ok && data.url) {
+          setForm((prev) => ({ ...prev, image: data.url }))
+          toast.success('Project image uploaded!')
+        } else {
+          toast.error(data.error || 'Upload failed')
+        }
+      } catch {
+        toast.error('Upload failed')
+      } finally {
+        setUploading(false)
+      }
+    }
+    reader.readAsDataURL(file)
   }
 
   const handleSave = async () => {
@@ -158,7 +199,19 @@ export default function ProjectsPage() {
                 </div>
                 <div>
                   <label className="label">Image URL</label>
-                  <input className="input-field" value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} placeholder="https://..." />
+                  <div className="flex gap-2">
+                    <input className="input-field" value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} placeholder="https://res.cloudinary.com/..." />
+                    <input ref={fileRef} type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
+                    <button
+                      type="button"
+                      onClick={() => fileRef.current?.click()}
+                      disabled={uploading}
+                      className="px-3 py-2 rounded-lg border border-border text-gray-300 hover:border-primary hover:text-primary transition-colors flex items-center gap-1.5 text-sm whitespace-nowrap disabled:opacity-50"
+                    >
+                      <FiUpload size={14} />
+                      {uploading ? '...' : 'Upload'}
+                    </button>
+                  </div>
                 </div>
                 <div>
                   <label className="label">Tech Tags (comma separated)</label>

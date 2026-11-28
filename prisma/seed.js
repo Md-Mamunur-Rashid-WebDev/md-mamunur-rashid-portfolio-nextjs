@@ -7,17 +7,19 @@ const prisma = new PrismaClient()
 async function main() {
   console.log('🌱 Seeding database...')
 
-  // Create admin user
-  const hashedPassword = await bcrypt.hash('admin123', 12)
+  // Create admin user (reads from env vars, never hardcode production passwords)
+  const adminEmail = (process.env.ADMIN_EMAIL || 'admin@portfolio.com').trim().toLowerCase()
+  const adminPassword = process.env.ADMIN_PASSWORD || 'ChangeMeNow!123'
+  const hashedPassword = await bcrypt.hash(adminPassword, 12)
   await prisma.user.upsert({
-    where: { email: 'admin@portfolio.com' },
+    where: { email: adminEmail },
     update: {},
     create: {
-      email: 'admin@portfolio.com',
+      email: adminEmail,
       password: hashedPassword,
     },
   })
-  console.log('✅ Admin user created: admin@portfolio.com / admin123')
+  console.log(`✅ Admin user ensured: ${adminEmail}`)
 
   // Create profile
   await prisma.profile.upsert({
@@ -75,10 +77,14 @@ async function main() {
     { name: 'ACF', category: 'WordPress', level: 82, order: 6 },
   ]
 
-  for (const skill of skills) {
-    await prisma.skill.create({ data: skill })
+  if ((await prisma.skill.count()) === 0) {
+    for (const skill of skills) {
+      await prisma.skill.create({ data: skill })
+    }
+    console.log('✅ Skills created')
+  } else {
+    console.log('ℹ️ Skills already exist, skipping')
   }
-  console.log('✅ Skills created')
 
   // Seed projects
   const projects = [
@@ -111,10 +117,14 @@ async function main() {
     },
   ]
 
-  for (const project of projects) {
-    await prisma.project.create({ data: project })
+  if ((await prisma.project.count()) === 0) {
+    for (const project of projects) {
+      await prisma.project.create({ data: project })
+    }
+    console.log('✅ Projects created')
+  } else {
+    console.log('ℹ️ Projects already exist, skipping')
   }
-  console.log('✅ Projects created')
 
   // Seed services
   const services = [
@@ -162,10 +172,14 @@ async function main() {
     },
   ]
 
-  for (const service of services) {
-    await prisma.service.create({ data: service })
+  if ((await prisma.service.count()) === 0) {
+    for (const service of services) {
+      await prisma.service.create({ data: service })
+    }
+    console.log('✅ Services created')
+  } else {
+    console.log('ℹ️ Services already exist, skipping')
   }
-  console.log('✅ Services created')
 
   console.log('🎉 Database seeded successfully!')
 }

@@ -6,7 +6,7 @@ import { signOut } from 'next-auth/react'
 import toast from 'react-hot-toast'
 
 export default function SettingsPage() {
-  const [emailForm, setEmailForm] = useState({ newEmail: '', confirmEmail: '' })
+  const [emailForm, setEmailForm] = useState({ currentPassword: '', newEmail: '', confirmEmail: '' })
   const [passForm, setPassForm] = useState({ currentPassword: '', newPassword: '', confirmPassword: '' })
   const [showPass, setShowPass] = useState({ current: false, new: false, confirm: false })
   const [savingEmail, setSavingEmail] = useState(false)
@@ -14,6 +14,10 @@ export default function SettingsPage() {
 
   const handleEmailChange = async (e) => {
     e.preventDefault()
+    if (!emailForm.currentPassword) {
+      toast.error('Please enter your current password')
+      return
+    }
     if (emailForm.newEmail !== emailForm.confirmEmail) {
       toast.error('Emails do not match')
       return
@@ -22,7 +26,11 @@ export default function SettingsPage() {
     const res = await fetch('/api/auth/update-credentials', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type: 'email', newEmail: emailForm.newEmail }),
+      body: JSON.stringify({
+        type: 'email',
+        currentPassword: emailForm.currentPassword,
+        newEmail: emailForm.newEmail,
+      }),
     })
     const data = await res.json()
     if (res.ok) {
@@ -92,6 +100,17 @@ export default function SettingsPage() {
         </div>
 
         <form onSubmit={handleEmailChange} className="space-y-4">
+          <div>
+            <label className="label">Current Password</label>
+            <input
+              type="password"
+              required
+              className="input-field"
+              value={emailForm.currentPassword}
+              onChange={e => setEmailForm(f => ({ ...f, currentPassword: e.target.value }))}
+              placeholder="Verify your current password"
+            />
+          </div>
           <div>
             <label className="label">New Email Address</label>
             <input

@@ -48,9 +48,8 @@ export default function Services({ services }) {
                 transition={{ delay: i * 0.07, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                 onMouseEnter={() => setHovered(i)}
                 onMouseLeave={() => setHovered(null)}
+                className="grid grid-cols-1 md:grid-cols-[64px_1fr_auto] items-start md:items-center gap-5 md:gap-7 p-6 md:px-8 md:py-7"
                 style={{
-                  display: 'grid', gridTemplateColumns: '64px 1fr auto',
-                  alignItems: 'center', gap: 28, padding: '26px 32px',
                   borderRadius: 18,
                   border: `1px solid ${isHov ? svc.color + '45' : 'var(--border-color)'}`,
                   background: isHov ? `linear-gradient(135deg, ${svc.color}08, var(--card-bg))` : 'var(--card-bg)',
@@ -73,15 +72,16 @@ export default function Services({ services }) {
                   <p style={{ fontSize: 13, lineHeight: 1.65, margin: 0, color: 'var(--text-muted)', maxWidth: 520 }}>{svc.description}</p>
                 </div>
 
-                <motion.div animate={{ opacity: isHov ? 1 : 0, x: isHov ? 0 : 16 }} transition={{ duration: 0.25 }}
-                  style={{ display: 'flex', flexDirection: 'column', gap: 7, minWidth: 200, flexShrink: 0 }}>
+                <div
+                  className="flex flex-col gap-2 md:min-w-[200px] flex-shrink-0 transition-opacity duration-300 opacity-100 md:opacity-75"
+                  style={{ opacity: isHov ? 1 : undefined }}>
                   {(svc.points || []).slice(0, 4).map((pt, j) => (
                     <div key={j} style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
                       <FiCheck size={12} style={{ color: svc.color, flexShrink: 0 }} />
-                      <span style={{ fontSize: 12, color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>{pt}</span>
+                      <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{pt}</span>
                     </div>
                   ))}
-                </motion.div>
+                </div>
               </motion.div>
             )
           })}
