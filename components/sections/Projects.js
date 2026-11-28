@@ -105,14 +105,16 @@ function FeaturedCard({ project, index }) {
 
       {/* Right — visual */}
       <div style={{
-        position:'relative', overflow:'hidden',
-        background:`linear-gradient(135deg, ${g1}, ${g2})`,
+        position:'relative', overflow:'hidden', minHeight:240,
+        background: project.image ? 'linear-gradient(135deg, #0E0F12, #17191E)' : `linear-gradient(135deg, ${g1}, ${g2})`,
         borderLeft:`1px solid ${hov ? accent+'30' : 'var(--border-color)'}`,
         display:'flex', alignItems:'center', justifyContent:'center',
         transition:'border-color 0.3s',
       }}>
         {project.image ? (
-          <Image src={project.image} alt={project.title} fill style={{ objectFit:'cover' }} />
+          <div style={{ position:'relative', width:'100%', height:'100%', minHeight:240, padding:16 }}>
+            <Image src={project.image} alt={project.title} fill style={{ objectFit:'contain', padding:16 }} sizes="(max-width: 768px) 100vw, 50vw" />
+          </div>
         ) : (
           <div style={{
             background:'var(--card-bg)', border:'1px solid var(--border-color)',
