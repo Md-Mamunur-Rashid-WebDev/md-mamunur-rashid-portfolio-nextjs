@@ -125,7 +125,7 @@ Technical skills grouped by category and sorted by `order`.
 |---|---|---|---|
 | `id` | `Int` | `autoincrement()` | Primary key |
 | `name` | `String` | Required | e.g., `"React"`, `"LWC"`, `"Elementor"` |
-| `category` | `String` | Required | `"Salesforce" \| "Frontend" \| "Backend" \| "WordPress"` |
+| `category` | `String` | Required | `"Salesforce" \| "Frontend" \| "Backend" \| "Mobile & Desktop" \| "WordPress"` |
 | `icon` | `String` | `""` | Cloudinary URL or devicon CDN URL |
 | `level` | `Int` | `80` | Proficiency percentage (`0–100`) |
 | `order` | `Int` | `0` | Display sort order (ascending) |

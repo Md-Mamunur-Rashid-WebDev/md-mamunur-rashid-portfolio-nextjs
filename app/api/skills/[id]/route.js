@@ -6,7 +6,7 @@ import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/db'
 import { parsePositiveInt, sanitizeString, sanitizeUrl } from '@/lib/validation'
 
-const ALLOWED_CATEGORIES = ['Salesforce', 'Frontend', 'Backend', 'WordPress']
+const ALLOWED_CATEGORIES = ['Salesforce', 'Frontend', 'Backend', 'Mobile & Desktop', 'WordPress']
 
 export async function PUT(request, { params }) {
   const session = await getServerSession(authOptions)

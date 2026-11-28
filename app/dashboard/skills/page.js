@@ -4,13 +4,14 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { FiPlus, FiTrash2, FiEdit3, FiX, FiSave, FiUpload, FiImage } from 'react-icons/fi'
 import toast from 'react-hot-toast'
 
-const CATEGORIES = ['Salesforce', 'Frontend', 'Backend', 'WordPress']
+const CATEGORIES = ['Salesforce', 'Frontend', 'Backend', 'Mobile & Desktop', 'WordPress']
 
 const categoryColors = {
-  Salesforce: 'bg-sky-500/10 text-sky-400 border-sky-500/20',
-  Frontend:   'bg-purple-500/10 text-purple-400 border-purple-500/20',
-  Backend:    'bg-amber-500/10 text-amber-400 border-amber-500/20',
-  WordPress:  'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
+  Salesforce:         'bg-sky-500/10 text-sky-400 border-sky-500/20',
+  Frontend:           'bg-purple-500/10 text-purple-400 border-purple-500/20',
+  Backend:            'bg-amber-500/10 text-amber-400 border-amber-500/20',
+  'Mobile & Desktop': 'bg-pink-500/10 text-pink-400 border-pink-500/20',
+  WordPress:          'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
 }
 
 const emptyForm = { name: '', category: 'Frontend', level: 80, order: 0, icon: '' }
