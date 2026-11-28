@@ -13,6 +13,7 @@ const TAG_COLORS = {
   Express:'#888',MySQL:'#4479a1',Python:'#3572A5',
   Rust:'#f97316',Tauri:'#24c8db',SQLite:'#003b57','React Native':'#61dafb',
   Expo:'#8b5cf6',Supabase:'#3ecf8e',Firebase:'#f59e0b',TypeScript:'#3178c6',
+  'Gemini AI':'#4285f4',PWA:'#5a0fc8',
 }
 const tc = t => TAG_COLORS[t] || '#0284c7'
 
