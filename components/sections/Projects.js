@@ -106,7 +106,9 @@ function FeaturedCard({ project, index }) {
       {/* Right — visual */}
       <div style={{
         position:'relative', overflow:'hidden', minHeight:240,
-        background: project.image ? 'linear-gradient(135deg, #0E0F12, #17191E)' : `linear-gradient(135deg, ${g1}, ${g2})`,
+        background: project.image
+          ? (project.image.includes('hisab-box') ? '#ffffff' : 'linear-gradient(135deg, #0E0F12, #17191E)')
+          : `linear-gradient(135deg, ${g1}, ${g2})`,
         borderLeft:`1px solid ${hov ? accent+'30' : 'var(--border-color)'}`,
         display:'flex', alignItems:'center', justifyContent:'center',
         transition:'border-color 0.3s',
