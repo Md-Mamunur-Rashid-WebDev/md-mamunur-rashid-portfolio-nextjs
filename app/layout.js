@@ -9,15 +9,17 @@ const siteUrl = process.env.NEXTAUTH_URL || 'https://md-mamunur-rashid-portfolio
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Md Mamunur Rashid | Portfolio',
+    default: 'Md Mamunur Rashid | Software Engineer & Portfolio',
     template: '%s | Md Mamunur Rashid',
   },
   description:
-    'Salesforce Admin & Developer, Frontend Developer, and WordPress Expert with 3+ years of experience building scalable digital solutions.',
+    'Software Engineer, Salesforce Admin & Developer, Full-Stack Web, Mobile & Desktop App Developer with 3+ years of experience building scalable digital solutions.',
   keywords: [
     'Md Mamunur Rashid',
+    'Software Engineer',
     'Salesforce Developer',
     'Salesforce Admin',
+    'Full-Stack Developer',
     'Frontend Developer',
     'Next.js',
     'React',
@@ -26,9 +28,9 @@ export const metadata = {
   ],
   authors: [{ name: 'Md Mamunur Rashid' }],
   openGraph: {
-    title: 'Md Mamunur Rashid | Portfolio',
+    title: 'Md Mamunur Rashid | Software Engineer',
     description:
-      'Salesforce Admin & Developer | Frontend Developer | WordPress Expert',
+      'Software Engineer | Salesforce Admin & Developer | Full-Stack & WordPress Expert',
     url: siteUrl,
     siteName: 'Md Mamunur Rashid Portfolio',
     locale: 'en_US',
@@ -36,9 +38,9 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Md Mamunur Rashid | Portfolio',
+    title: 'Md Mamunur Rashid | Software Engineer',
     description:
-      'Salesforce Admin & Developer | Frontend Developer | WordPress Expert',
+      'Software Engineer | Salesforce Admin & Developer | Full-Stack & WordPress Expert',
   },
 }
 

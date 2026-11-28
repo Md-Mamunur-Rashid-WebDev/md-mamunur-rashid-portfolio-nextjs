@@ -66,7 +66,11 @@ export default function Hero({ profile }) {
             <motion.div variants={itemVariants} className="text-xl md:text-2xl text-gray-400 mb-6 h-16">
               <TypeAnimation
                 sequence={[
+                  'Software Engineer',
+                  2000,
                   'Salesforce Admin & Developer',
+                  2000,
+                  'Full-Stack & App Developer',
                   2000,
                   'Frontend Developer',
                   2000,
