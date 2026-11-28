@@ -1,10 +1,22 @@
 'use client'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { FaCode, FaCloud, FaPalette, FaShoppingCart, FaServer, FaTools } from 'react-icons/fa'
+import { FaCode, FaCloud, FaPalette, FaShoppingCart, FaServer, FaTools, FaMobileAlt, FaDesktop, FaDatabase } from 'react-icons/fa'
 import { FiArrowUpRight, FiCheck } from 'react-icons/fi'
 
-const ICON_MAP = { FaCode, FaCloud, FaPalette, FaShoppingCart, FaServer, FaTools }
+const ICON_MAP = { FaCode, FaCloud, FaPalette, FaShoppingCart, FaServer, FaTools, FaMobileAlt, FaDesktop, FaDatabase }
+
+const SERVICE_META = {
+  FaCode:         { tag: 'React · Next.js · Tailwind',         color: '#0284c7' },
+  FaCloud:        { tag: 'LWC · Apex · Flows',                 color: '#00a1e0' },
+  FaPalette:      { tag: 'Figma · Prototyping · Systems',      color: '#7c3aed' },
+  FaShoppingCart: { tag: 'WooCommerce · Stripe · Inventory',   color: '#059669' },
+  FaServer:       { tag: 'REST · GraphQL · Node.js',           color: '#db2777' },
+  FaTools:        { tag: '24/7 · Updates · Performance',       color: '#d97706' },
+  FaMobileAlt:    { tag: 'React Native · Expo · Flutter',      color: '#ec4899' },
+  FaDesktop:      { tag: 'Rust · Tauri · Electron · POS',      color: '#f97316' },
+  FaDatabase:     { tag: 'Next.js · Prisma · Supabase',        color: '#6366f1' },
+}
 
 const SERVICES = [
   { id:1, icon:'FaCode',         title:'Web Development',          tag:'React · Next.js · Tailwind',       description:'High-performance websites and web apps built with modern stacks. Every pixel is intentional, every millisecond matters.',                                             points:['Responsive & mobile-first','Core Web Vitals optimised','SEO-ready architecture','Smooth animations & interactions'], color:'#0284c7' },
@@ -17,7 +29,12 @@ const SERVICES = [
 
 export default function Services({ services }) {
   const [hovered, setHovered] = useState(null)
-  const list = services?.length ? services.map((s, i) => ({ ...SERVICES[i % SERVICES.length], ...s, color: SERVICES[i % SERVICES.length].color })) : SERVICES
+  const list = services?.length
+    ? services.map((s, i) => {
+        const meta = SERVICE_META[s.icon] || SERVICES[i % SERVICES.length]
+        return { ...SERVICES[i % SERVICES.length], ...s, tag: s.tag || meta.tag, color: meta.color }
+      })
+    : SERVICES
 
   return (
     <section id="services" style={{ padding: '110px 0', background: 'var(--bg-secondary)', position: 'relative', overflow: 'hidden' }}>

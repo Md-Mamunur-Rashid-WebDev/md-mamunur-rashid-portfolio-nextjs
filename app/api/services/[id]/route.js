@@ -6,7 +6,7 @@ import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/db'
 import { parsePositiveInt, sanitizeString, sanitizeStringArray } from '@/lib/validation'
 
-const ALLOWED_ICONS = ['FaCode', 'FaCloud', 'FaPalette', 'FaShoppingCart', 'FaServer', 'FaTools']
+const ALLOWED_ICONS = ['FaCode', 'FaCloud', 'FaPalette', 'FaShoppingCart', 'FaServer', 'FaTools', 'FaMobileAlt', 'FaDesktop', 'FaDatabase']
 
 export async function PUT(request, { params }) {
   const session = await getServerSession(authOptions)

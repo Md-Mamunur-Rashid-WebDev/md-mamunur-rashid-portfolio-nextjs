@@ -42,6 +42,7 @@ const DEVICON = {
   'Firebase':      'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg',
   'Prisma':        'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg',
   'Docker':        'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg',
+  'Rust':          'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rust/rust-original.svg',
   'Git':           'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg',
   'GitHub':        'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg',
   'WordPress':     'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/wordpress/wordpress-original.svg',
@@ -49,6 +50,7 @@ const DEVICON = {
   'Django':        'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg',
   'GraphQL':       'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain.svg',
   'React Native':  'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg',
+  'Expo':          'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/expo/expo-original.svg',
   'Flutter':       'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg',
   'Electron':      'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/electron/electron-original.svg',
   'Tauri':         'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tauri/tauri-original.svg',
@@ -56,7 +58,7 @@ const DEVICON = {
   'PWA':           'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/chrome/chrome-original.svg',
 }
 
-const INVERT = ['Next.js', 'GitHub', 'Express.js', 'Express', 'Django', 'Prisma', 'Framer Motion']
+const INVERT = ['Next.js', 'GitHub', 'Express.js', 'Express', 'Django', 'Prisma', 'Framer Motion', 'Rust', 'Expo']
 
 const DEFAULT_SKILLS = [
   { id:1,  name:'JavaScript',   category:'Frontend',   icon:'' },

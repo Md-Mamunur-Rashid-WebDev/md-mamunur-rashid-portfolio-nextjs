@@ -11,6 +11,8 @@ const TAG_COLORS = {
   'Next.js':'#555',Prisma:'#5a67d8',PostgreSQL:'#336791',
   Tailwind:'#38bdf8','Chart.js':'#ff6384','Meta API':'#1877f2',
   Express:'#888',MySQL:'#4479a1',Python:'#3572A5',
+  Rust:'#f97316',Tauri:'#24c8db',SQLite:'#003b57','React Native':'#61dafb',
+  Expo:'#8b5cf6',Supabase:'#3ecf8e',Firebase:'#f59e0b',TypeScript:'#3178c6',
 }
 const tc = t => TAG_COLORS[t] || '#0284c7'
 

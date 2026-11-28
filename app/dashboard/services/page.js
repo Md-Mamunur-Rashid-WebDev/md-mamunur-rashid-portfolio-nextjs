@@ -3,11 +3,11 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FiPlus, FiTrash2, FiEdit3, FiX, FiSave } from 'react-icons/fi'
-import { FaCode, FaCloud, FaPalette, FaShoppingCart, FaServer, FaTools } from 'react-icons/fa'
+import { FaCode, FaCloud, FaPalette, FaShoppingCart, FaServer, FaTools, FaMobileAlt, FaDesktop, FaDatabase } from 'react-icons/fa'
 import toast from 'react-hot-toast'
 
-const ICONS = ['FaCode', 'FaCloud', 'FaPalette', 'FaShoppingCart', 'FaServer', 'FaTools']
-const iconMap = { FaCode, FaCloud, FaPalette, FaShoppingCart, FaServer, FaTools }
+const ICONS = ['FaCode', 'FaCloud', 'FaPalette', 'FaShoppingCart', 'FaServer', 'FaTools', 'FaMobileAlt', 'FaDesktop', 'FaDatabase']
+const iconMap = { FaCode, FaCloud, FaPalette, FaShoppingCart, FaServer, FaTools, FaMobileAlt, FaDesktop, FaDatabase }
 
 const emptyForm = {
   title: '',
