@@ -21,7 +21,8 @@ export default function Navbar({ profile }) {
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50)
-    window.addEventListener('scroll', handleScroll)
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
@@ -32,10 +33,13 @@ export default function Navbar({ profile }) {
       transition={{ duration: 0.6, ease: 'easeOut' }}
       style={{
         position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50,
-        transition: 'all 0.3s ease',
-        background: scrolled ? 'var(--navbar-bg)' : 'transparent',
+        transition: 'background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease',
+        backgroundColor: scrolled ? 'var(--navbar-bg)' : 'transparent',
         backdropFilter: scrolled ? 'blur(20px)' : 'none',
-        borderBottom: scrolled ? '1px solid var(--border-color)' : 'none',
+        WebkitBackdropFilter: scrolled ? 'blur(20px)' : 'none',
+        borderBottom: '1px solid',
+        borderBottomColor: scrolled ? 'var(--border-color)' : 'transparent',
+        boxShadow: scrolled ? '0 4px 24px rgba(0, 0, 0, 0.12)' : 'none',
       }}
     >
       <div style={{
@@ -108,6 +112,7 @@ export default function Navbar({ profile }) {
               color: 'var(--accent)',
               fontSize: 13, fontWeight: 600,
               textDecoration: 'none',
+              whiteSpace: 'nowrap',
               transition: 'all 0.2s',
             }}
           >
